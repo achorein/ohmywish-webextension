@@ -11,4 +11,7 @@ Portée sur :
 
 <img src="public/img/ohmywish-chrome-extension.png" height="200">
 
-Extension Manifest V3, Vue 3 + Vite + TypeScript. Build : `yarn build:chrome`, `yarn build:firefox`, `yarn build:edge`.
+Extension Manifest V3, Vue 3 + Vite + TypeScript.
+
+- Build : `yarn build:chrome`, `yarn build:firefox`, `yarn build:edge`, `yarn build:opera`
+- Zips stores : `yarn release` (sortie dans `release/`)

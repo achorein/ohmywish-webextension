@@ -10,6 +10,11 @@
     "build:firefox": "vite build && node scripts/copy-manifest.mjs firefox",
     "build:edge": "vite build && node scripts/copy-manifest.mjs edge",
     "build:opera": "vite build && node scripts/copy-manifest.mjs chrome",
+    "pack:chrome": "node scripts/zip-dist.mjs chrome",
+    "pack:firefox": "node scripts/zip-dist.mjs firefox",
+    "pack:edge": "node scripts/zip-dist.mjs edge",
+    "pack:opera": "node scripts/zip-dist.mjs opera",
+    "release": "yarn build:chrome && yarn pack:chrome && yarn build:firefox && yarn pack:firefox && yarn build:edge && yarn pack:edge && yarn build:opera && yarn pack:opera",
     "typecheck": "vue-tsc --noEmit",
     "lint": "eslint src --max-warnings 0",
     "test": "vitest run"
