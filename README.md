@@ -11,4 +11,4 @@ Portée sur :
 
 <img src="public/img/ohmywish-chrome-extension.png" height="200">
 
-"WebExtension" développée en [VueJS](https://vuejs.org/)
+Extension Manifest V3, Vue 3 + Vite + TypeScript. Build : `yarn build:chrome`, `yarn build:firefox`, `yarn build:edge`.

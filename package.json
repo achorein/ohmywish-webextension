@@ -1,61 +1,39 @@
 {
-  "name": "wishspace-webextension-vue",
-  "version": "4.0.4",
+  "name": "ohmywish-webextension",
+  "version": "5.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "vue-cli-service serve",
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
-    "build-ff": "vue-cli-service build && mv dist/manifest.firefox.json dist/manifest.json && rm dist/manifest.*.json",
-    "build-chrome": "vue-cli-service build && mv dist/manifest.chrome.json dist/manifest.json && rm dist/manifest.*.json",
-    "build-opera": "vue-cli-service build && mv dist/manifest.chrome.json dist/manifest.json && rm dist/manifest.*.json",
-    "build-edge": "vue-cli-service build && mv dist/manifest.edge.json dist/manifest.json && rm dist/manifest.*.json",
-    "lint": "vue-cli-service lint"
+    "dev": "vite",
+    "build": "vite build",
+    "build:chrome": "vite build && node scripts/copy-manifest.mjs chrome",
+    "build:firefox": "vite build && node scripts/copy-manifest.mjs firefox",
+    "build:edge": "vite build && node scripts/copy-manifest.mjs edge",
+    "build:opera": "vite build && node scripts/copy-manifest.mjs chrome",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint src --max-warnings 0",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^1.3.0",
-    "@fortawesome/free-regular-svg-icons": "^5.5.0",
-    "@fortawesome/free-solid-svg-icons": "^5.5.0",
-    "@fortawesome/vue-fontawesome": "^0.1.2",
-    "axios": "^0.27.2",
-    "bootstrap": "^4.6.2",
-    "bootstrap-vue": "^2.23.1",
-    "core-js": "^3.8.3",
-    "vue": "^2.7.15",
-    "vuex": "^3.6.2"
+    "@fortawesome/fontawesome-svg-core": "^6.7.2",
+    "@fortawesome/free-solid-svg-icons": "^6.7.2",
+    "@fortawesome/vue-fontawesome": "^3.0.8",
+    "pinia": "^2.3.0",
+    "vue": "^3.5.13"
   },
   "devDependencies": {
-    "@babel/core": "^7.12.16",
-    "@babel/eslint-parser": "^7.12.16",
-    "@vue/cli-plugin-babel": "~5.0.8",
-    "@vue/cli-plugin-eslint": "~5.0.8",
-    "@vue/cli-service": "~5.0.8",
-    "eslint": "^7.32.0",
-    "eslint-plugin-vue": "^8.0.3",
-    "node-sass": "^6.0.0",
-    "sass-loader": "^10.0.0",
-    "vue-template-compiler": "^2.7.15"
-  },
-  "resolutions": {
-    "node-gyp": "^10"
-  },
-  "eslintConfig": {
-    "root": true,
-    "env": {
-      "node": true
-    },
-    "extends": [
-      "plugin:vue/essential",
-      "eslint:recommended"
-    ],
-    "rules": {},
-    "parserOptions": {
-      "parser": "@babel/eslint-parser"
-    }
-  },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not ie <= 8"
-  ]
+    "@eslint/js": "^9.16.0",
+    "@types/chrome": "^0.0.287",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "eslint": "^9.16.0",
+    "eslint-plugin-vue": "^9.32.0",
+    "sass": "^1.83.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vite": "^6.0.5",
+    "vitest": "^3.2.4",
+    "jsdom": "^26.1.0",
+    "vue-eslint-parser": "^9.4.3",
+    "vue-tsc": "^2.2.0"
+  }
 }

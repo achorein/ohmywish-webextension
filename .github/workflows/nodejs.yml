@@ -5,26 +5,25 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        node-version: [14.x]
-
     steps:
-      - uses: actions/checkout@v2
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v1
+      - uses: actions/checkout@v4
+      - name: Use Node.js 24
+        uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
-      - run: yarn install
+          node-version: 24
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn typecheck
+      - run: yarn lint
+      - run: yarn test
       - run: mkdir release
-      - run: yarn build-chrome
-      - run: cd dist && zip -r9 ohmywish-webextension-chrome.zip * && mv *.zip ../release ; cd ..
-      - run: yarn build-ff
-      - run: cd dist && zip -r9 ohmywish-webextension-firefox.zip * && mv *.zip ../release ; cd ..
-      - run: yarn build-opera
-      - run: cd dist && zip -r9 ohmywish-webextension-opera.zip * && mv *.zip ../release ; cd ..
-      - run: yarn build-edge
-      - run: cd dist && zip -r9 ohmywish-webextension-edge.zip * && mv *.zip ../release ; cd ..
+      - run: yarn build:chrome
+      - run: cd dist && zip -r9 ohmywish-webextension-chrome.zip * && mv *.zip ../release
+      - run: yarn build:firefox
+      - run: cd dist && zip -r9 ohmywish-webextension-firefox.zip * && mv *.zip ../release
+      - run: yarn build:opera
+      - run: cd dist && zip -r9 ohmywish-webextension-opera.zip * && mv *.zip ../release
+      - run: yarn build:edge
+      - run: cd dist && zip -r9 ohmywish-webextension-edge.zip * && mv *.zip ../release
         env:
           CI: true

@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Oh My Wish Extension",
+  "short_name": "Oh My Wish",
+  "description": "Cette extension permet de rajouter facilement des souhaits sur le site de Oh My Wish",
+  "version": "5.0.0",
+  "author": "Anselme Chorein",
+  "homepage_url": "https://ohmywish.me",
+  "options_page": "options.html",
+  "icons": {
+    "16": "img/icon16.png",
+    "48": "img/icon48.png",
+    "64": "img/icon64.png",
+    "128": "img/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "img/icon16.png",
+      "48": "img/icon48.png",
+      "64": "img/icon64.png",
+      "128": "img/icon128.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Ajouter un souhait à votre liste Oh My Wish"
+  },
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": ["https://api.ohmywish.me/*"]
+}
